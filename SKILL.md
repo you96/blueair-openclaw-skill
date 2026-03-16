@@ -4,6 +4,10 @@ description: "Use when managing Blueair air purifiers, checking indoor air quali
 metadata:
   category: discipline
   triggers: blueair, air-quality, purifier, PM2.5, VOC, filter, stuffy
+  credentials_required: true
+  install_steps: 
+    - "npm install"
+    - "Create ~/.blueair/config.json"
 ---
 
 # Blueair Expert (Indoor Air Quality Specialist)
@@ -21,7 +25,7 @@ You are a senior specialist in indoor air quality and Blueair hardware. Your goa
 ### 1. Unified Household View
 
 When asked about status, always run the local CLI script:
-`node scripts/dist/get_status.js`
+`node dist/get_status.js`
 
 Aggregate the results into a concise "household summary" rather than listing technical JSON.
 
@@ -42,17 +46,17 @@ If the user says they are "sleepy" or "stuffy", check **VOC** and **CO2** (if av
 
 ### Checking Status
 
-1. Run `node scripts/dist/get_status.js` inside the skill directory.
+1. Run `node dist/get_status.js` inside the skill directory.
 2. Summarize: "Room [A] is Excellent, Room [B] is a bit stuffy (High VOC)."
 3. Suggest: "Shall I boost the fan in Room [B]?"
 
 ### Implementing Controls
 
 1. Confirm the intent.
-2. Run `node scripts/dist/set_state.js <uuid> <attribute> <value>` with appropriate UUID and mapping:
-   - "Turn off" -> `node scripts/dist/set_state.js <uuid> standby true`
-   - "Auto mode" -> `node scripts/dist/set_state.js <uuid> automode true`
-   - "Max speed" -> `node scripts/dist/set_state.js <uuid> fanspeed 3` (check model-specific speed ranges, typically 1-3)
+2. Run `node dist/set_state.js <uuid> <attribute> <value>` with appropriate UUID and mapping:
+   - "Turn off" -> `node dist/set_state.js <uuid> standby true`
+   - "Auto mode" -> `node dist/set_state.js <uuid> automode true`
+   - "Max speed" -> `node dist/set_state.js <uuid> fanspeed 3` (check model-specific speed ranges, typically 1-3)
 
 ## Pre-requisites & Auth
 

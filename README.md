@@ -8,13 +8,13 @@ This skill provides two primary capabilities via standalone CLI scripts:
 
 ### 1. Device Status & Sensor Data
 
-- Fetches real-time status for all connected Blueair devices in the household using `node scripts/dist/get_status.js`.
+- Fetches real-time status for all connected Blueair devices in the household using `node dist/get_status.js`.
 - Reads PM1, PM2.5, PM10, tVOC, HCHO, CO2, NO2, O3, Temperature, and Humidity.
 - The AI acts as an expert, summarizing the data into health indicators (e.g., Excellent, Good, Moderate, Unhealthy).
 
 ### 2. Purifier Control
 
-- Control your purifiers using natural language. The AI will invoke `node scripts/dist/set_state.js`.
+- Control your purifiers using natural language. The AI will invoke `node dist/set_state.js`.
 - Supported commands:
   - Fan Speed adjustment
   - Power Toggle (Standby)
@@ -77,3 +77,12 @@ This repository is a fully compliant standard OpenClaw AgentSkill. To share it w
 1. Push this folder to GitHub.
 2. Ensure you have tested that it loads perfectly into your own local `.claude/skills` directory via symlink.
 3. Submit it to the ClawHub marketplace. Other users will simply download this folder, run `npm install`, and their OpenClaw agents will instantly learn how to manage Blueair devices!
+
+## 🔐 Security & Privacy Notice
+
+This skill interacts with Blueair's cloud infrastructure (Gigya/AWS). Please note:
+
+- **Credential Storage**: Your Blueair email and password are never hardcoded. They are loaded from `~/.blueair/config.json` or your environment variables at runtime.
+- **Data Transmission**: To fetch status or change settings, your credentials are sent to Blueair's official authentication endpoints (Gigya) and API Gateway.
+- **API Keys**: The repository contains public API keys for Gigya and AWS. These are standard identifiers used by Blueair's public mobile app and are required for the skill to authenticate correctly.
+- **Recommendation**: For maximum security, we recommend using a dedicated/low-privilege Blueair account if possible, and running the skill in an isolated environment. Always review the code in `scripts/api/` to verify where your data flows.
